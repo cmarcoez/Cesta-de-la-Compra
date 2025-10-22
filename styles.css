@@ -1,0 +1,236 @@
+/* COLORES PREDETERMINADOS */
+
+:root {
+  --primary-color: #259c2f;
+  --secondary-color: #f3faf1;
+  --text-color: #333;
+  --light-gray: #eee;
+  --danger-color: #ff3e3e;
+}
+
+/* ESTILO DEL HTML*/
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: #f9f9f9;
+  color: var(--text-color);
+  line-height: 1.6;
+  padding: 20px;
+}
+
+/* ESTILOS DEL CONTENEDOR PRINCIPAL */
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+h1 {
+  padding: 20px;
+  background-color: var(--primary-color);
+  color: white;
+  text-align: center;
+}
+
+/* ESTILOS DEL CONTENEDOR PARA AGREGAR PRODUCTOS */
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 600;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+}
+
+.añadir-btn:hover {
+  background-color: #04800f;
+}
+
+.añadir-item-form {
+  padding: 20px;
+  background-color: var(--secondary-color);
+  border-radius: 10px;
+  margin-bottom: 2px;
+}
+
+.añadir-btn {
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+/* ESTILOS DE LOS DATOS DE LA CESTA */
+
+.cesta-header {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1.25fr 0.75fr;
+  padding: 15px 20px;
+  background-color: var(--secondary-color);
+  font-weight: bold;
+  border-bottom: 1px solid var(--light-gray);
+}
+
+/* ESTILOS DEL CONTENEDOR DE PRODUCTOS AGREGADOS A LA CESTA */
+
+.cesta-items {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1.2fr 1.45fr;
+  padding: 15px 20px;
+  align-items: center;
+  border-bottom: 1px solid var(--light-gray);
+  transition: all 0.3s ease;
+}
+
+.item-details {
+  display: flex;
+  align-items: center;
+}
+
+.item-title {
+  font-weight: 600;
+}
+
+.precio-item,
+.item-subtotal {
+  text-align: center;
+}
+
+.cantidad-control {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cantidad-btn {
+  width: 30px;
+  height: 30px;
+  border: none;
+  background-color: var(--primary-color);
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s;
+}
+
+.cantidad-btn:hover {
+  background-color: #05860f;
+}
+
+.cantidad {
+  margin: 0 10px;
+  min-width: 30px;
+  text-align: center;
+}
+
+.eliminar-btn {
+  background-color: var(--danger-color);
+  color: white;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.eliminar-btn:hover {
+  background-color: #e62929;
+}
+
+/* ESTILOS DEL RESUMEN DE LOS PRODUCTOS DE LA CESTA */
+
+.cesta-resumen {
+  padding: 20px;
+  display: flex;
+  justify-content: flex-end;
+  border-top: 2px solid var(--primary-color);
+}
+
+.precio-total {
+  font-size: 1.2rem;
+  font-weight: bold;
+  margin-right: 20px;
+}
+
+.confirmar-btn {
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: background-color 0.2s;
+}
+
+.checkout-btn:hover {
+  background-color: #18c701;
+}
+
+.cesta-vacia {
+  padding: 40px;
+  text-align: center;
+  color: #777;
+}
+
+/* ESTILOS MOBILE (600px)*/
+
+@media (max-width: 600px) {
+  .cart-header {
+    grid-template-columns: 1fr;
+    display: none;
+  }
+
+  .cesta-items {
+    grid-template-columns: 1fr;
+    grid-gap: 10px;
+    padding: 15px;
+    position: relative;
+  }
+
+  .item-details {
+    margin-bottom: 10px;
+  }
+
+  .item-price::before {
+    content: "Precio: ";
+    font-weight: bold;
+  }
+
+  .item-subtotal::before {
+    content: "Total: ";
+    font-weight: bold;
+  }
+
+  .remove-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+  }
+}
